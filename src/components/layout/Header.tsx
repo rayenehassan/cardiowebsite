@@ -12,7 +12,7 @@ const navLinks: NavLink[] = [
   { hash: "accueil", label: "Accueil" },
   { hash: "interventions", label: "Interventions" },
   { hash: "preparation", label: "Vous préparer" },
-  { hash: "antithrombotiques", label: "Antithrombotiques", file: "/documents/Traitements-antithrombotiques.pdf" },
+  { hash: "antithrombotiques", label: "Traitements antithrombotiques", file: "/documents/Traitements-antithrombotiques.pdf" },
   { hash: "alimentation", label: "Conseils alimentation" },
   { hash: "readaptation", label: "Réadaptation" },
   { hash: "documents", label: "Documents à télécharger" },
@@ -81,7 +81,7 @@ export default function Header({ brand }: Props) {
         style={{ background: "#0369A1", borderColor: "rgba(255,255,255,0.18)" }}
       >
         <div className="w-full px-4 sm:px-6">
-          <div className="flex items-center justify-between gap-4 min-h-[64px]">
+          <div className="flex items-center justify-between gap-x-4 xl:flex-wrap xl:justify-start min-h-[64px]">
             {/* Logo */}
             <Link href="/" onClick={handleLogoClick} className="flex items-center gap-2.5 py-2 min-w-0 flex-shrink">
               <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" className="shrink-0">
@@ -109,7 +109,7 @@ export default function Header({ brand }: Props) {
             </Link>
 
             {/* Right cluster: nav (desktop) / burger (mobile) */}
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-2 sm:gap-3 xl:basis-full xl:border-t xl:border-white/10 xl:pb-1">
               {/* Desktop nav */}
               <nav className="hidden xl:flex items-center gap-1">
                 {navLinks.map(({ hash, label, file }) => (
@@ -118,7 +118,7 @@ export default function Header({ brand }: Props) {
                     href={file ?? `/#${hash}`}
                     {...(file ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     onClick={(e) => (file ? setMenuOpen(false) : handleNavClick(e, hash))}
-                    className="px-2 xl:px-2.5 py-3 text-[14px] font-medium whitespace-nowrap rounded-lg transition-colors hover:bg-white/10 focus-visible:bg-white/10"
+                    className="px-3 xl:px-2 2xl:px-4 py-3 text-[15px] font-medium whitespace-nowrap rounded-lg transition-colors hover:bg-white/10 focus-visible:bg-white/10"
                     style={{
                       fontFamily: "var(--font-heading)",
                       color: "rgba(255,255,255,0.92)",
