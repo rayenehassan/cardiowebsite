@@ -28,6 +28,7 @@ const PATIENT_DOCUMENTS = [
       { title: "Alcoolisation septale", file: "GACI-Info-Alcoolisation-septale.pdf" },
       { title: "Fermeture du foramen ovale perméable (FOP)", file: "FCPC-Info-Patient-FOP-2502.pdf" },
       { title: "Fermeture de la communication interauriculaire (CIA)", file: "FCPC-Info-Patient-CIA-version-2502.pdf" },
+      { title: "Traitements antithrombotiques : informations pour les patients", file: "Traitements-antithrombotiques.pdf" },
     ],
   },
   {
@@ -133,6 +134,15 @@ export default async function HomePage() {
                   {hero.ctaLabel}
                   <ArrowRight className="w-4 h-4" />
                 </Link>
+                <a
+                  href="/documents/Traitements-antithrombotiques.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost"
+                >
+                  <FileText className="w-4 h-4" aria-hidden="true" />
+                  Traitements antithrombotiques
+                </a>
               </div>
             </div>
 
