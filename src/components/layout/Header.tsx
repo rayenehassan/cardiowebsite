@@ -6,10 +6,13 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { SiteBrand } from "@/types/site";
 
-const navLinks = [
+type NavLink = { hash: string; label: string; file?: string };
+
+const navLinks: NavLink[] = [
   { hash: "accueil", label: "Accueil" },
   { hash: "interventions", label: "Interventions" },
   { hash: "preparation", label: "Vous préparer" },
+  { hash: "antithrombotiques", label: "Antithrombotiques", file: "/documents/Traitements-antithrombotiques.pdf" },
   { hash: "alimentation", label: "Conseils alimentation" },
   { hash: "readaptation", label: "Réadaptation" },
   { hash: "documents", label: "Documents à télécharger" },
@@ -109,12 +112,13 @@ export default function Header({ brand }: Props) {
             <div className="flex items-center gap-2 sm:gap-3">
               {/* Desktop nav */}
               <nav className="hidden xl:flex items-center gap-1">
-                {navLinks.map(({ hash, label }) => (
+                {navLinks.map(({ hash, label, file }) => (
                   <Link
                     key={hash}
-                    href={`/#${hash}`}
-                    onClick={(e) => handleNavClick(e, hash)}
-                    className="px-3 xl:px-4 py-3 text-[15px] font-medium whitespace-nowrap rounded-lg transition-colors hover:bg-white/10 focus-visible:bg-white/10"
+                    href={file ?? `/#${hash}`}
+                    {...(file ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    onClick={(e) => (file ? setMenuOpen(false) : handleNavClick(e, hash))}
+                    className="px-2 xl:px-2.5 py-3 text-[14px] font-medium whitespace-nowrap rounded-lg transition-colors hover:bg-white/10 focus-visible:bg-white/10"
                     style={{
                       fontFamily: "var(--font-heading)",
                       color: "rgba(255,255,255,0.92)",
@@ -146,16 +150,17 @@ export default function Header({ brand }: Props) {
               className="xl:hidden pb-3 pt-2 flex flex-col gap-1 border-t"
               style={{ borderColor: "rgba(255,255,255,0.1)" }}
             >
-              {navLinks.map(({ hash, label }) => (
+              {navLinks.map(({ hash, label, file }) => (
                 <Link
                   key={hash}
-                  href={`/#${hash}`}
+                  href={file ?? `/#${hash}`}
+                  {...(file ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="px-4 py-3 text-[16px] font-medium rounded-lg transition-colors hover:bg-white/10"
                   style={{
                     fontFamily: "var(--font-heading)",
                     color: "rgba(255,255,255,0.92)",
                   }}
-                  onClick={(e) => handleNavClick(e, hash)}
+                  onClick={(e) => (file ? setMenuOpen(false) : handleNavClick(e, hash))}
                 >
                   {label}
                 </Link>

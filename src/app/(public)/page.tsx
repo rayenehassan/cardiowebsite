@@ -134,15 +134,6 @@ export default async function HomePage() {
                   {hero.ctaLabel}
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <a
-                  href="/documents/Traitements-antithrombotiques.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-ghost"
-                >
-                  <FileText className="w-4 h-4" aria-hidden="true" />
-                  Traitements antithrombotiques
-                </a>
               </div>
             </div>
 
